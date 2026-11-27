@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>台股收藏站</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">TW</div><div><b>台股收藏站</b><small>Stock Watchlist</small></div></div>
+  <div class="top-actions"><span id="userLabel" class="muted"></span><button id="logoutBtn" class="ghost hidden">登出</button></div>
+</header>
+<main class="wrap">
+  <section id="authPanel" class="auth card">
+    <div><p class="eyebrow">PERSONAL STOCK TRACKER</p><h1>你的台股研究工作台</h1><p class="muted">收藏股票、查詢官方行情、記錄研究筆記。手機與電腦皆可使用。</p></div>
+    <form id="authForm" class="auth-form">
+      <label>帳號<input id="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_]+" autocomplete="username" required placeholder="至少 3 個英數字"></label>
+      <label>密碼<input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="至少 8 個字元"></label>
+      <div class="buttons"><button type="submit" class="primary" id="loginBtn">登入</button><button type="button" id="registerBtn" class="secondary">建立帳號</button></div>
+      <p class="hint">每個帳號有獨立收藏清單。請使用不與其他網站共用的密碼。</p>
+    </form>
+  </section>
+
+  <section id="appPanel" class="hidden">
+    <div class="hero">
+      <div><p class="eyebrow">YOUR MARKET DASHBOARD</p><h1>股票觀察清單</h1><p class="muted">追蹤你關心的台股，不錯過重要變化。</p></div>
+      <div class="hero-badge">台灣市場 <span>●</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><span>收藏檔數</span><strong id="count">0</strong><small>你的觀察清單</small></div>
+      <div class="stat card"><span>資料來源</span><strong>TWSE / TPEx</strong><small>官方公開行情</small></div>
+      <div class="stat card"><span>更新方式</span><strong>手動刷新</strong><small>避免過度請求來源</small></div>
+    </div>
+    <div class="layout">
+      <section class="card add-card">
+        <div class="section-head"><div><p class="eyebrow">ADD STOCK</p><h2>新增收藏</h2></div><span class="plus">＋</span></div>
+        <form id="addForm">
+          <label>股票代號<input id="symbol" required minlength="4" maxlength="6" pattern="[0-9A-Za-z]{4,6}" placeholder="例如 2646"></label>
+          <label>市場<select id="market"><option value="AUTO">自動判斷</option><option value="TWSE">上市</option><option value="TPEX">上櫃</option></select></label>
+          <label>研究備註<textarea id="note" rows="3" placeholder="例如：觀察毛利率、營收成長..."></textarea></label>
+          <button class="primary full" type="submit">加入收藏</button>
+        </form>
+        <div class="quick"><b>快速加入</b><div class="chips">
+          <button data-symbol="2646">星宇 2646</button><button data-symbol="2610">華航 2610</button><button data-symbol="2618">長榮航 2618</button><button data-symbol="2308">台達電 2308</button>
+        </div></div>
+      </section>
+      <section class="card list-card">
+        <div class="section-head"><div><p class="eyebrow">WATCHLIST</p><h2>我的收藏</h2></div><button id="refreshAll" class="secondary small">↻ 全部刷新</button></div>
+        <div id="favorites" class="favorites"><div class="empty">登入後即可載入收藏清單。</div></div>
+      </section>
+    </div>
+    <section id="detailPanel" class="card detail hidden">
+      <div class="section-head"><div><p class="eyebrow">STOCK DETAIL</p><h2 id="detailTitle">股票資訊</h2></div><button id="closeDetail" class="ghost">✕</button></div>
+      <div id="detailContent"></div>
+    </section>
+    <p class="disclaimer">資料僅供研究與教育用途，不構成投資建議。行情可能延遲或因來源維護而暫時無法取得；請以交易所及券商正式資料為準。</p>
+  </section>
+  <div id="toast" class="toast hidden"></div>
+</main>
+<footer>台股收藏站 · 個人研究工具</footer>
+<script src="/static/app.js"></script>
+</body></html>
